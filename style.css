@@ -1,0 +1,270 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #050505;
+  color: white;
+  font-family: Georgia, serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+}
+
+.container {
+  text-align: center;
+  width: 100%;
+  max-width: 700px;
+  padding: 30px;
+}
+
+.web {
+  color: #777;
+  font-size: 40px;
+}
+
+h1 {
+  color: #e50914;
+  font-size: 42px;
+  margin: 10px 0;
+  text-shadow: 0 0 15px #e50914;
+}
+
+.subtitle {
+  color: #aaa;
+  font-size: 19px;
+  margin-bottom: 35px;
+}
+
+/* CAKE */
+
+.cake-area {
+  position: relative;
+  height: 310px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.cake {
+  position: relative;
+  width: 300px;
+  height: 160px;
+}
+
+.cake-bottom {
+  position: absolute;
+  bottom: 0;
+  width: 300px;
+  height: 105px;
+  background: linear-gradient(
+    90deg,
+    #8b0000,
+    #ed1c24,
+    #8b0000
+  );
+  border-radius: 10px 10px 25px 25px;
+  border: 3px solid #111;
+  box-shadow: 0 8px 25px rgba(237, 28, 36, 0.5);
+}
+
+.cake-top {
+  position: absolute;
+  bottom: 85px;
+  left: 15px;
+  width: 270px;
+  height: 55px;
+  background: #1565c0;
+  border-radius: 50%;
+  border: 4px solid #111;
+  z-index: 2;
+}
+
+/* SPIDER WEB */
+
+.cake-web {
+  position: absolute;
+  bottom: 90px;
+  left: 65px;
+  width: 170px;
+  height: 45px;
+  z-index: 3;
+  font-size: 35px;
+}
+
+/* ICING */
+
+.icing {
+  position: absolute;
+  bottom: 70px;
+  left: 15px;
+  width: 270px;
+  height: 35px;
+  background: white;
+  border-radius: 0 0 20px 20px;
+  z-index: 4;
+}
+
+.drip {
+  position: absolute;
+  width: 22px;
+  height: 30px;
+  background: white;
+  border-radius: 0 0 15px 15px;
+  top: 20px;
+}
+
+.drip:nth-child(1) {
+  left: 35px;
+}
+
+.drip:nth-child(2) {
+  left: 95px;
+  height: 40px;
+}
+
+.drip:nth-child(3) {
+  left: 165px;
+  height: 25px;
+}
+
+.drip:nth-child(4) {
+  left: 215px;
+  height: 35px;
+}
+
+/* CANDLES */
+
+.candles {
+  position: absolute;
+  bottom: 135px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 38px;
+  z-index: 10;
+}
+
+.candle {
+  width: 18px;
+  height: 70px;
+  background: repeating-linear-gradient(
+    45deg,
+    #e50914,
+    #e50914 8px,
+    white 8px,
+    white 16px
+  );
+  border-radius: 4px;
+  position: relative;
+}
+
+.flame {
+  position: absolute;
+  width: 18px;
+  height: 28px;
+  background: #ffb300;
+  border-radius: 50%;
+  top: -32px;
+  left: 0;
+  box-shadow:
+    0 0 10px #ff9800,
+    0 0 25px #ff5722;
+  animation: flicker 0.5s infinite alternate;
+}
+
+@keyframes flicker {
+  from {
+    transform: scale(1) rotate(-3deg);
+  }
+
+  to {
+    transform: scale(1.15) rotate(3deg);
+  }
+}
+
+/* BUTTON */
+
+button {
+  margin-top: 35px;
+  padding: 14px 28px;
+  border: 2px solid #e50914;
+  border-radius: 30px;
+  background: #111;
+  color: white;
+  font-size: 17px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #e50914;
+  transform: scale(1.05);
+  box-shadow: 0 0 20px #e50914;
+}
+
+/* BIRTHDAY MESSAGE */
+
+#message {
+  display: none;
+  margin-top: 25px;
+  padding: 20px;
+  border-radius: 20px;
+  background: #111;
+  border: 1px solid #e50914;
+  animation: appear 1s ease;
+}
+
+#message h2 {
+  color: #e50914;
+}
+
+#message p {
+  color: #ddd;
+  line-height: 1.7;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* CONFETTI */
+
+.confetti {
+  position: fixed;
+  width: 9px;
+  height: 9px;
+  top: -10px;
+  animation: fall 3s linear forwards;
+  z-index: 100;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 500px) {
+  h1 {
+    font-size: 30px;
+  }
+
+  .cake {
+    transform: scale(0.8);
+  }
+}
