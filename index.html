@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Happy Birthday Pritam 🕷️🎂</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #050505;
+      color: white;
+      font-family: Georgia, serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      width: 100%;
+      max-width: 700px;
+      padding: 30px;
+    }
+
+    .web {
+      color: #777;
+      font-size: 35px;
+      margin-bottom: 5px;
+    }
+
+    h1 {
+      color: #e50914;
+      font-size: 42px;
+      margin: 10px 0;
+      text-shadow: 0 0 15px #e50914;
+    }
+
+    .subtitle {
+      color: #aaa;
+      font-size: 19px;
+      margin-bottom: 35px;
+    }
+
+    /* CAKE */
+
+    .cake-area {
+      position: relative;
+      height: 310px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+    }
+
+    .cake {
+      position: relative;
+      width: 300px;
+      height: 160px;
+    }
+
+    .cake-bottom {
+      position: absolute;
+      bottom: 0;
+      width: 300px;
+      height: 105px;
+      background: linear-gradient(
+        90deg,
+        #9e0000,
+        #ed1c24,
+        #9e0000
+      );
+      border-radius: 10px 10px 25px 25px;
+      box-shadow: 0 8px 25px rgba(237, 28, 36, 0.4);
+      border: 3px solid #111;
+    }
+
+    .cake-top {
+      position: absolute;
+      bottom: 85px;
+      left: 15px;
+      width: 270px;
+      height: 55px;
+      background: #1565c0;
+      border-radius: 50%;
+      border: 4px solid #111;
+      z-index: 2;
+    }
+
+    /* WEB ON CAKE */
+
+    .cake-web {
+      position: absolute;
+      bottom: 90px;
+      left: 65px;
+      width: 170px;
+      height: 45px;
+      z-index: 3;
+      color: white;
+      font-size: 35px;
+      font-weight: bold;
+    }
+
+    .icing {
+      position: absolute;
+      bottom: 70px;
+      left: 15px;
+      width: 270px;
+      height: 35px;
+      background: white;
+      border-radius: 0 0 20px 20px;
+      z-index: 4;
+    }
+
+    .drip {
+      position: absolute;
+      width: 22px;
+      height: 30px;
+      background: white;
+      border-radius: 0 0 15px 15px;
+      top: 20px;
+    }
+
+    .drip:nth-child(1) {
+      left: 35px;
+    }
+
+    .drip:nth-child(2) {
+      left: 95px;
+      height: 40px;
+    }
+
+    .drip:nth-child(3) {
+      left: 165px;
+      height: 25px;
+    }
+
+    .drip:nth-child(4) {
+      left: 215px;
+      height: 35px;
+    }
+
+    /* CANDLES */
+
+    .candles {
+      position: absolute;
+      bottom: 135px;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      gap: 38px;
+      z-index: 10;
+    }
+
+    .candle {
+      width: 18px;
+      height: 70px;
+      background: repeating-linear-gradient(
+        45deg,
+        #e50914,
+        #e50914 8px,
+        white 8px,
+        white 16px
+      );
+      border-radius: 4px;
+      position: relative;
+    }
+
+    .flame {
+      position: absolute;
+      width: 18px;
+      height: 28px;
+      background: #ffb300;
+      border-radius: 50% 50% 50% 50%;
+      top: -32px;
+      left: 0;
+      box-shadow:
+        0 0 10px #ff9800,
+        0 0 25px #ff5722;
+      animation: flicker 0.5s infinite alternate;
+    }
+
+    @keyframes flicker {
+      from {
+        transform: scale(1) rotate(-3deg);
+      }
+
+      to {
+        transform: scale(1.15) rotate(3deg);
+      }
+    }
+
+    /* BUTTON */
+
+    button {
+      margin-top: 35px;
+      padding: 14px 28px;
+      border: 2px solid #e50914;
+      border-radius: 30px;
+      background: #111;
+      color: white;
+      font-size: 17px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #e50914;
+      transform: scale(1.05);
+      box-shadow: 0 0 20px #e50914;
+    }
+
+    /* MESSAGE */
+
+    #message {
+      display: none;
+      margin-top: 25px;
+      padding: 20px;
+      border-radius: 20px;
+      background: #111;
+      border: 1px solid #e50914;
+      animation: appear 1s ease;
+    }
+
+    #message h2 {
+      color: #e50914;
+    }
+
+    #message p {
+      color: #ddd;
+      line-height: 1.7;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* CONFETTI */
+
+    .confetti {
+      position: fixed;
+      width: 9px;
+      height: 9px;
+      top: -10px;
+      animation: fall 3s linear forwards;
+      z-index: 100;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(720deg);
+      }
+    }
+
+    @media (max-width: 500px) {
+      h1 {
+        font-size: 30px;
+      }
+
+      .cake {
+        transform: scale(0.8);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="web">🕸️</div>
+
+    <h1>🕷️ HAPPY BIRTHDAY! 🕷️</h1>
+
+    <p class="subtitle">
+      A special birthday surprise for Pritam ❤️
+    </p>
+
+    <div class="cake-area">
+
+      <div class="cake">
+
+        <!-- CANDLES -->
+        <div class="candles">
+
+          <div class="candle">
+            <div class="flame"></div>
+          </div>
+
+          <div class="candle">
+            <div class="flame"></div>
+          </div>
+
+          <div class="candle">
+            <div class="flame"></div>
+          </div>
+
+        </div>
+
+        <!-- CAKE TOP -->
+        <div class="cake-top"></div>
+
+        <!-- WEB DESIGN -->
+        <div class="cake-web">
+          🕸️
+        </div>
+
+        <!-- ICING -->
+        <div class="icing">
+          <div class="drip"></div>
+          <div class="drip"></div>
+          <div class="drip"></div>
+          <div class="drip"></div>
+        </div>
+
+        <!-- CAKE BODY -->
+        <div class="cake-bottom"></div>
+
+      </div>
+
+    </div>
+
+    <button onclick="blowCandles()">
+      💨 Blow the Candles
+    </button>
+
+    <div id="message">
+
+      <h2>✨ MAKE A WISH! ✨</h2>
+
+      <p>
+        Happy Birthday, Pritam! ❤️
+        <br><br>
+        Hope your day is filled with happiness,
+        laughter, cake and amazing memories. 🎂
+        <br><br>
+        Now close your eyes, make a wish,
+        and blow the candles! 🕷️🕸️
+      </p>
+
+      <div style="font-size: 30px;">
+        ❤️ 🕷️ 🕸️ ❤️
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+    function blowCandles() {
+
+      const flames = document.querySelectorAll(".flame");
+
+      flames.forEach(flame => {
+        flame.style.display = "none";
+      });
+
+      document.getElementById("message").style.display = "block";
+
+      createConfetti();
+    }
+
+    function createConfetti() {
+
+      const symbols = ["❤️", "🕷️", "🕸️", "🎉", "✨"];
+
+      for (let i = 0; i < 70; i++) {
+
+        const confetti = document.createElement("div");
+
+        confetti.className = "confetti";
+
+        confetti.innerHTML =
+          symbols[Math.floor(Math.random() * symbols.length)];
+
+        confetti.style.left =
+          Math.random() * 100 + "vw";
+
+        confetti.style.fontSize =
+          (10 + Math.random() * 15) + "px";
+
+        confetti.style.animationDuration =
+          (2 + Math.random() * 3) + "s";
+
+        document.body.appendChild(confetti);
+
+        setTimeout(() => {
+          confetti.remove();
+        }, 5000);
+      }
+    }
+  </script>
+
+</body>
+</html>
